@@ -161,6 +161,68 @@ sudo journalctl -u traffic-sentinel-client -f
 sudo systemctl stop traffic-sentinel-client
 ```
 
+### Логирование
+
+В unit-файлах задано `Environment=RUST_LOG=info`. Чтобы менять уровень без правки
+установленного юнита, используйте drop-in:
+
+```bash
+sudo systemctl edit traffic-sentinel-client
+```
+
+```ini
+[Service]
+Environment=RUST_LOG=debug
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart traffic-sentinel-client
+```
+
+Альтернатива — отдельный env-файл:
+
+```ini
+EnvironmentFile=-/etc/default/traffic-sentinel
+```
+
+```bash
+# /etc/default/traffic-sentinel
+RUST_LOG=debug
+```
+
+Можно задавать уровень точечно по модулям:
+
+```
+RUST_LOG=info,traffic_sentinel=debug,traffic_sentinel::handshake=trace
+```
+
+Куда попадают логи: `tracing` пишет в stdout/stderr, systemd по умолчанию
+перенаправляет их в journald — отдельная настройка не нужна.
+
+```bash
+# Live
+sudo journalctl -u traffic-sentinel-client -f
+
+# Последние 200 строк / за период
+sudo journalctl -u traffic-sentinel-client -n 200
+sudo journalctl -u traffic-sentinel-client --since "10 min ago"
+
+# Фильтр по приоритету уже записанных записей
+sudo journalctl -u traffic-sentinel-client -p warning
+```
+
+> `RUST_LOG` управляет тем, что приложение вообще сгенерирует, а `journalctl -p` —
+> фильтр уже записанных записей. При `RUST_LOG=warn` debug-записей в journal не будет.
+
+Чтобы логи пережили перезагрузку, сделайте journal persistent:
+
+```bash
+sudo mkdir -p /var/log/journal
+sudo systemd-tmpfiles --create --prefix /var/log/journal
+sudo systemctl restart systemd-journald
+```
+
 ### Важные детали
 
 - **Запуск только от root.** Preflight-проверка требует UID `0` (не хватает
