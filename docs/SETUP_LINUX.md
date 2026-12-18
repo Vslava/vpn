@@ -20,82 +20,9 @@ cargo build --release --target x86_64-unknown-linux-musl
 
 ## Конфигурация
 
-На вход — TOML-файл. Содержит общую секцию `[tunnel]` и одну из секций режима (`[client]` или `[server]`).
-Подробное описание всех опций: [CONFIG_CLIENT.md](CONFIG_CLIENT.md) и [CONFIG_SERVER.md](CONFIG_SERVER.md).
-
-### Общая секция
-
-```toml
-[tunnel]
-# Pre-Shared Key — 32 байта (64 hex-символа). Обязателен.
-psk = "deadbeefcafebabedeadbeefcafebabedeadbeefcafebabedeadbeefcafebabe"
-
-# MTU для TUN-интерфейса. Опционально, по умолчанию 1400.
-mtu = 1400
-```
-
-### Режим клиента
-
-```toml
-[client]
-# Адрес удалённого сервера. Обязателен.
-remote = "1.2.3.4:8443"
-
-# Максимальное количество попыток переподключения. Опционально,
-# по умолчанию безлимит (пока не нажат Ctrl+C).
-max_retries = 10
-
-# Максимальная задержка между reconnect (exponential backoff).
-# Опционально, по умолчанию 30 секунд.
-reconnect_max_delay = 30
-
-# Интервал PING-фреймов (секунды). Если трафик идёт — PING не шлётся.
-# Опционально, по умолчанию 30.
-heartbeat_interval = 30
-
-# Таймаут heartbeat (секунды). Если за это время нет ни PONG, ни данных —
-# клиент начинает reconnect. Опционально, по умолчанию 60.
-heartbeat_timeout = 60
-```
-
-### Режим сервера
-
-```toml
-[server]
-# Адрес и UDP-порт для входящих подключений клиентов. Обязателен.
-listen = "0.0.0.0:8443"
-
-# Подсеть для раздачи IP клиентам. Опционально, по умолчанию "10.0.0.0/24".
-# Первый usable-адрес (network+1) занимает сервер, остальные — клиентам.
-tun_subnet = "10.0.0.0/24"
-```
-
-### Полный пример (клиент)
-
-```toml
-[tunnel]
-psk = "deadbeefcafebabedeadbeefcafebabedeadbeefcafebabedeadbeefcafebabe"
-mtu = 1400
-
-[client]
-remote = "1.2.3.4:8443"
-max_retries = 10
-reconnect_max_delay = 30
-heartbeat_interval = 30
-heartbeat_timeout = 60
-```
-
-### Полный пример (сервер)
-
-```toml
-[tunnel]
-psk = "deadbeefcafebabedeadbeefcafebabedeadbeefcafebabedeadbeefcafebabe"
-mtu = 1400
-
-[server]
-listen = "0.0.0.0:8443"
-tun_subnet = "10.0.0.0/24"
-```
+На вход — TOML-файл с общей секцией `[tunnel]` и секцией режима (`[client]` или `[server]`).
+Полное описание всех опций, валидации и примеры: [CONFIG_CLIENT.md](CONFIG_CLIENT.md)
+и [CONFIG_SERVER.md](CONFIG_SERVER.md). Минимальные примеры — в [README.md](../README.md#быстрый-старт).
 
 ## Запуск
 

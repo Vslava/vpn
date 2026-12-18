@@ -34,23 +34,10 @@ cargo build --release --target x86_64-pc-windows-gnu
 
 ## Конфигурация
 
-Формат конфига — TOML, полностью идентичен [Linux-версии](SETUP_LINUX.md).
-Подробное описание всех опций: [CONFIG_CLIENT.md](CONFIG_CLIENT.md) и [CONFIG_SERVER.md](CONFIG_SERVER.md).
+Формат конфига — TOML, идентичен Linux-версии. Полное описание всех опций:
+[CONFIG_CLIENT.md](CONFIG_CLIENT.md) и [CONFIG_SERVER.md](CONFIG_SERVER.md).
 
-```toml
-[tunnel]
-psk = "deadbeefcafebabedeadbeefcafebabedeadbeefcafebabedeadbeefcafebabe"
-mtu = 1400
-
-[client]
-remote = "1.2.3.4:8443"
-max_retries = 10
-reconnect_max_delay = 30
-heartbeat_interval = 30
-heartbeat_timeout = 60
-```
-
-### Запуск
+## Запуск
 
 ### Требования
 
