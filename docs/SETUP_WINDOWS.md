@@ -35,6 +35,7 @@ cargo build --release --target x86_64-pc-windows-gnu
 ## Конфигурация
 
 Формат конфига — TOML, полностью идентичен [Linux-версии](SETUP_LINUX.md).
+Подробное описание всех опций: [CONFIG_CLIENT.md](CONFIG_CLIENT.md) и [CONFIG_SERVER.md](CONFIG_SERVER.md).
 
 ```toml
 [tunnel]
@@ -65,7 +66,7 @@ $env:RUST_LOG = "info"
 .\traffic-sentinel.exe --mode server --config server.toml
 ```
 
-Сервер создаёт TUN-интерфейс, слушает TCP-порт, форвардит трафик после handshake.
+Сервер создаёт TUN-интерфейс, слушает UDP-порт, форвардит трафик после handshake.
 
 ### Клиент
 
@@ -95,7 +96,7 @@ $env:RUST_LOG = "error"    # только ERROR
 | Компонент | Статус |
 |-----------|--------|
 | TUN (wintun) | Должен работать через `tun-rs` |
-| TCP-транспорт | ✅ Работает (tokio кроссплатформенный) |
+| UDP-транспорт | ✅ Работает (tokio кроссплатформенный) |
 | Шифрование (XChaCha20) | ✅ Работает (pure Rust) |
 | Handshake (X25519) | ✅ Работает (pure Rust) |
 | Маршрутизация (save/restore) | ❌ Требуется WinAPI (iphlpapi) — не реализовано |

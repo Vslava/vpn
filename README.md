@@ -73,6 +73,8 @@ remote = "SERVER_IP:8443"
 
 ## Документация
 
+- [CONFIG_CLIENT.md](docs/CONFIG_CLIENT.md) — конфигурация клиента
+- [CONFIG_SERVER.md](docs/CONFIG_SERVER.md) — конфигурация сервера
 - [SETUP_LINUX.md](docs/SETUP_LINUX.md)
 - [SETUP_WINDOWS.md](docs/SETUP_WINDOWS.md)
 - [DEVELOPMENT.md](DEVELOPMENT.md) — тестирование, статус, документы разработки
