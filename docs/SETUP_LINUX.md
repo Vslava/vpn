@@ -117,55 +117,29 @@ sudo install -m 600 client.toml /etc/traffic-sentinel/client.toml
 
 ### IP forwarding (только для сервера)
 
-Preflight-проверка сервера требует включённый `ip_forward`. Сделать это постоянным:
+Preflight-проверка сервера требует включённый `ip_forward`. Сделать это постоянным
+(готовый файл — [`contrib/systemd/99-traffic-sentinel.conf`](../contrib/systemd/99-traffic-sentinel.conf)):
 
 ```bash
-sudo tee /etc/sysctl.d/99-traffic-sentinel.conf >/dev/null <<'EOF'
-net.ipv4.ip_forward = 1
-EOF
+sudo install -m 644 contrib/systemd/99-traffic-sentinel.conf /etc/sysctl.d/99-traffic-sentinel.conf
 sudo sysctl --system
 ```
 
-### Сервис сервера
+### Готовые unit-файлы
 
-`/etc/systemd/system/traffic-sentinel-server.service`:
+В репозитории лежат примеры unit-файлов:
 
-```ini
-[Unit]
-Description=Traffic Sentinel VPN server
-After=network-online.target
-Wants=network-online.target
+- [`contrib/systemd/traffic-sentinel-server.service`](../contrib/systemd/traffic-sentinel-server.service)
+- [`contrib/systemd/traffic-sentinel-client.service`](../contrib/systemd/traffic-sentinel-client.service)
 
-[Service]
-Type=simple
-ExecStart=/usr/local/bin/traffic-sentinel --mode server --config /etc/traffic-sentinel/server.toml
-Environment=RUST_LOG=info
-Restart=on-failure
-RestartSec=5
+Установка на нужную машину (только соответствующий сервис):
 
-[Install]
-WantedBy=multi-user.target
-```
+```bash
+# Сервер
+sudo install -m 644 contrib/systemd/traffic-sentinel-server.service /etc/systemd/system/
 
-### Сервис клиента
-
-`/etc/systemd/system/traffic-sentinel-client.service`:
-
-```ini
-[Unit]
-Description=Traffic Sentinel VPN client
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=simple
-ExecStart=/usr/local/bin/traffic-sentinel --mode client --config /etc/traffic-sentinel/client.toml
-Environment=RUST_LOG=info
-Restart=on-failure
-RestartSec=5
-
-[Install]
-WantedBy=multi-user.target
+# Клиент
+sudo install -m 644 contrib/systemd/traffic-sentinel-client.service /etc/systemd/system/
 ```
 
 ### Управление

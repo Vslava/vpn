@@ -1,0 +1,14 @@
+[Unit]
+Description=Traffic Sentinel VPN server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/traffic-sentinel --mode server --config /etc/traffic-sentinel/server.toml
+Environment=RUST_LOG=info
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
